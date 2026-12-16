@@ -1,4 +1,4 @@
-/* PDA by Expand 1.0.0 */
+/* PDA by Expand 1.0.3 */
 QWidget {
   background-color: #19191b; color: #d5d5d4;
   selection-background-color: #494c50; selection-color: white;
@@ -157,6 +157,8 @@ QPushButton#displayCategoriesBtn, QPushButton#displayCategoriesBtn:hover, QPushB
 
 /* Secondary windows */
 QGroupBox::title {background: #19191b; padding: 0 6px; color: #dadad9;}
+QDialog QGroupBox {margin-top: 0; padding-top: 20px;}
+QDialog QGroupBox::title {subcontrol-origin: padding; subcontrol-position: top left; top: 5px; left: 4px;}
 QDialog QListView {outline: 0;}
 QDialog QListView::item:selected {border-left: 2px solid #d3c265; color: white; background: #494c50;}
 QDialog QDialogButtonBox QPushButton {min-width: 48px;}
@@ -244,9 +246,9 @@ QPushButton#btnRefreshDownloads:pressed {background: #131315;}
 QTreeView#downloadView {border-image: none; border: 1px solid #39393c; padding: 0;}
 QTreeView#downloadView QHeaderView {border-image: none; border: none; padding: 0;}
 QTreeView#downloadView::item {padding: 4px 2px;}
-QRadioButton#filtersAnd, QRadioButton#filtersOr {spacing: 5px;}
-QRadioButton#filtersAnd::indicator, QRadioButton#filtersOr::indicator {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off.png);}
-QRadioButton#filtersAnd::indicator:checked, QRadioButton#filtersOr::indicator:checked {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on.png);}
-QRadioButton#filtersAnd::indicator:unchecked:hover, QRadioButton#filtersOr::indicator:unchecked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off-hot.png);}
-QRadioButton#filtersAnd::indicator:checked:hover, QRadioButton#filtersOr::indicator:checked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on-hot.png);}
-QRadioButton#filtersAnd::indicator:checked:disabled, QRadioButton#filtersOr::indicator:checked:disabled {width: 18px; height: 18px; image: url(./PDA-Expand/selector-dim.png);}
+QRadioButton {spacing: 5px;}
+QRadioButton::indicator {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off.png);}
+QRadioButton::indicator:checked {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on.png);}
+QRadioButton::indicator:unchecked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off-hot.png);}
+QRadioButton::indicator:checked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on-hot.png);}
+QRadioButton::indicator:checked:disabled {width: 18px; height: 18px; image: url(./PDA-Expand/selector-dim.png);}

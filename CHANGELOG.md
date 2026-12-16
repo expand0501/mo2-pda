@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.0.3
+
+PDA by Expand uses the globe and gear. PDA by Expand - Zone uses the satellite dish and gas mask. Expand tested this version in MO2.
+
+Both theme variants now use the And/Or lamp textures for all radio buttons. Dialog group titles sit inside a continuous top border. Plugins and PNG assets are unchanged.
+
+To verify in MO2, open the PDA Expanded installer at HD Map. Switch the Meadow and global map choices independently. Check that only one lamp per group lights up and that each frame runs above its title.
+
 ## 1.0.0
 
 First stable release of both toolbar variants, PDA Column Icons and Document Conflict Filter for MO2 2.5.2. The theme and both optional plugins now share version 1.0.0. See README for installation and conflict filtering limitations.

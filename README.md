@@ -1,10 +1,10 @@
-# PDA by Expand 1.0.0
+# PDA by Expand 1.0.3
 
 [Download the latest release](https://github.com/expand0501/mo2-pda/releases/latest) · [Русский](#русский) · [Report a bug](https://github.com/expand0501/mo2-pda/issues)
 
-A graphite theme for Mod Organizer 2.5.2 inspired by the PDA in S.T.A.L.K.E.R. Anomaly. Yellow lamps show enabled mods. Choose the original toolbar or the Zone variant. Both use the same shared artwork.
+A graphite theme for Mod Organizer 2.5.2 inspired by the PDA in S.T.A.L.K.E.R. Anomaly. Yellow lamps show enabled mods. **PDA by Expand** uses the globe and gear icons. **PDA by Expand - Zone** uses the satellite dish and gas mask.
 
-![Original toolbar above and Zone below](docs/previews/toolbars.png)
+![PDA by Expand above and PDA by Expand - Zone below](docs/previews/toolbars.png)
 
 The stylesheet works on its own. **PDA Column Icons** adds custom icons, a single yellow selection stripe and download status colors. **Document Conflict Filter** works independently and removes README and license collisions from supported conflict displays. Both plugins are optional.
 
@@ -12,7 +12,7 @@ The stylesheet works on its own. **PDA Column Icons** adds custom icons, a singl
 
 ## Installation
 
-1. Download `PDA_by_Expand_1.0.0.zip` from Releases and extract it to a temporary folder. Close MO2.
+1. Download the latest theme ZIP from Releases and extract it to a temporary folder. Close MO2.
 2. Merge the extracted `stylesheets` folder into the folder containing `ModOrganizer.exe`. Both QSS files and `PDA-Expand` belong directly inside MO2's `stylesheets` folder.
 3. For either optional plugin, copy its individual `.py` file into MO2's `plugins` folder. Enable MO2's Python plugin loader.
 4. Start MO2 and choose **PDA by Expand** or **PDA by Expand - Zone** under **Settings → Theme**. Drag the gap between panes to resize them.
@@ -23,9 +23,9 @@ To uninstall, switch themes, close MO2 and remove only the files from this packa
 
 [Скачать последнюю версию](https://github.com/expand0501/mo2-pda/releases/latest) · [Сообщить об ошибке](https://github.com/expand0501/mo2-pda/issues)
 
-Графитовая тема для Mod Organizer 2.5.2 в стиле КПК из S.T.A.L.K.E.R. Anomaly. Жёлтые индикаторы показывают включённые моды. На выбор доступны две панели инструментов.
+Графитовая тема для Mod Organizer 2.5.2 в стиле КПК из S.T.A.L.K.E.R. Anomaly. Жёлтые индикаторы показывают включённые моды. На панели **PDA by Expand** изображены глобус и шестерёнка, а на панели **PDA by Expand - Zone** — спутниковая антенна и противогаз.
 
-1. Скачайте архив `PDA_by_Expand_1.0.0.zip`, распакуйте его во временную папку и закройте MO2.
+1. Скачайте последнюю версию ZIP-архива темы, распакуйте его во временную папку и закройте MO2.
 2. Скопируйте папку `stylesheets` в каталог с `ModOrganizer.exe`, объединив её с существующей папкой.
 3. По желанию скопируйте один или оба файла из `plugins` в одноимённую папку MO2. Для них нужен встроенный загрузчик Python.
 4. Запустите MO2 и выберите **PDA by Expand** или **PDA by Expand - Zone** в настройках темы.
