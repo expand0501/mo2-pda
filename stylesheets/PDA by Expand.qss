@@ -1,0 +1,252 @@
+/* PDA by Expand 1.0.0 */
+QWidget {
+  background-color: #19191b; color: #d5d5d4;
+  selection-background-color: #494c50; selection-color: white;
+  alternate-background-color: #232325;
+  font-family: "Bahnschrift", "Segoe UI"; font-size: 10.5pt;
+}
+QWidget:disabled {color: #929295;}
+QLabel, QCheckBox, QRadioButton, QGroupBox::title, QToolBar > QWidget {background-color: transparent;}
+QMainWindow, QDialog, QToolBar, QMenuBar, QStatusBar {background-image: url(./PDA-Expand/grain.png);}
+QMainWindow > QMenuBar {
+  background-image: url(./PDA-Expand/serial.png);
+  background-repeat: no-repeat; background-position: right center;
+}
+QToolBar#toolBar {
+  border-bottom: 1px solid #414144; spacing: 7px; padding: 0px; qproperty-iconSize: 26px 26px;
+}
+QToolBar#toolBar QToolButton {padding: 0px 2px; qproperty-iconSize: 26px 26px;}
+QToolBar::separator {background: #48484b; width: 1px; margin: 4px;}
+QMenuBar::item, QToolButton {background: transparent; border: 1px solid transparent; padding: 5px;}
+QPushButton, QComboBox, QSpinBox, QDoubleSpinBox {
+  border: 1px solid #535356; background: #262628; padding: 5px 9px;
+}
+QComboBox {padding-right: 25px;}
+QComboBox::drop-down {width: 20px; border: none;}
+QComboBox::down-arrow {image: url(./PDA-Expand/down.png);}
+QPushButton:hover, QToolButton:hover, QComboBox:hover, QMenuBar::item:selected {background: #363639; border-color: #828285;}
+QPushButton:pressed, QToolButton:pressed, QToolButton:checked {background: #111113; border: 1px solid #777779;}
+QLineEdit, QTextEdit, QPlainTextEdit {
+  background: #121214; border: 1px solid #494c50; border-top-color: #0b0b0c; padding: 5px;
+}
+QLineEdit#dataTabFilter, QLineEdit#modFilterEdit, QLineEdit#espFilterEdit, QLineEdit#downloadFilterEdit {
+  border-top-color: #494c50;
+  background-image: url(./PDA-Expand/search.png); background-repeat: no-repeat;
+  background-position: left center; padding-left: 21px;
+}
+QLineEdit:focus, QTextEdit:focus, QPlainTextEdit:focus, QPushButton:focus {border-color: #b7a75e;}
+QAbstractItemView, QMenu, QToolTip {
+  background: #1e1e20; border: 4px solid transparent;
+  border-image: url(./PDA-Expand/frame.png) 9 9 9 9 stretch stretch;
+}
+QTreeView::item, QListView::item, QTableView::item {padding: 5px 0;}
+QAbstractItemView::item:hover:!selected {background-color: #313134;}
+QAbstractItemView::item:selected {background-color: #494c50; color: white;}
+/* PDA Column Icons draws the selection accent once at the viewport edge. */
+QHeaderView::section, QTableCornerButton::section {
+  background: #202022; color: #cdcdcf; padding: 5px; border: none;
+  border-right: 1px solid #404043; border-bottom: 1px solid #404043;
+}
+QHeaderView {font-size: 12px;}
+QHeaderView::section {padding: 5px 2px;}
+QHeaderView::up-arrow {image: url(./PDA-Expand/up.png);}
+QHeaderView::down-arrow {image: url(./PDA-Expand/down.png);}
+QTreeView::branch:closed:has-children {image: url(./PDA-Expand/right.png);}
+QTreeView::branch:open:has-children {image: url(./PDA-Expand/down.png);}
+QCheckBox::indicator, QAbstractItemView::indicator, QMenu::indicator, QGroupBox::indicator {
+  width: 18px; height: 18px; image: url(./PDA-Expand/led-off.png);
+}
+QCheckBox::indicator:unchecked:hover, QAbstractItemView::indicator:unchecked:hover,
+QMenu::indicator:unchecked:selected, QGroupBox::indicator:unchecked:hover {image: url(./PDA-Expand/led-hover.png);}
+QCheckBox::indicator:checked, QAbstractItemView::indicator:checked, QMenu::indicator:checked,
+QGroupBox::indicator:checked {image: url(./PDA-Expand/led-on.png);}
+QCheckBox::indicator:indeterminate, QAbstractItemView::indicator:indeterminate {image: url(./PDA-Expand/led-partial.png);}
+QCheckBox::indicator:checked:disabled, QAbstractItemView::indicator:checked:disabled,
+QMenu::indicator:checked:disabled {image: url(./PDA-Expand/led-dim.png);}
+QMenu {padding: 4px;}
+QMenu::item {padding: 5px 26px 5px 29px; background: transparent;}
+QMenu::item:selected {background: #434346;}
+QMenu::separator {height: 1px; background: #48484b; margin: 4px 6px;}
+QMenu::indicator {left: 5px;}
+QToolTip {padding: 2px 4px; color: #dedede;}
+QTabWidget::pane {border: 1px solid #404043;}
+QTabBar::tab {
+  border: 0 solid transparent; border-left-width: 17px; border-right-width: 17px;
+  border-image: url(./PDA-Expand/tab-idle.png) 0 17 0 17 stretch stretch;
+  min-height: 29px; color: #cdcdcf;
+}
+QTabBar::tab:hover {border-image: url(./PDA-Expand/tab-hot.png) 0 17 0 17 stretch stretch;}
+QTabBar::tab:selected {border-image: url(./PDA-Expand/tab-active.png) 0 17 0 17 stretch stretch; color: white;}
+QProgressBar {border: 1px solid #515153; padding: 2px; background: #141416; text-align: center; color: white;}
+QProgressBar::chunk {width: 7px; margin: 1px; background: #aa963c;}
+QScrollBar {background: #161618; border: 1px solid #38383b;}
+QScrollBar:vertical {width: 15px; margin: 14px 0;}
+QScrollBar:horizontal {height: 15px; margin: 0 14px;}
+QScrollBar::add-page, QScrollBar::sub-page {background: transparent;}
+QScrollBar::handle {border: 1px solid #666668; background: #353537; min-height: 24px; min-width: 24px;}
+QScrollBar::handle:vertical {image: url(./PDA-Expand/grip.png);}
+QScrollBar::handle:hover {background: #525255;}
+QScrollBar::add-line, QScrollBar::sub-line {background: #202022; border: 1px solid #505053; subcontrol-origin: margin;}
+QScrollBar::add-line:vertical {height: 12px; subcontrol-position: bottom; image: url(./PDA-Expand/down.png);}
+QScrollBar::sub-line:vertical {height: 12px; subcontrol-position: top; image: url(./PDA-Expand/up.png);}
+QScrollBar::add-line:horizontal {width: 12px; subcontrol-position: right; image: url(./PDA-Expand/right.png);}
+QScrollBar::sub-line:horizontal {width: 12px; subcontrol-position: left; image: url(./PDA-Expand/left.png);}
+QGroupBox {border: 1px solid #464648; margin-top: 10px; padding-top: 8px;}
+QGroupBox::title {subcontrol-origin: margin; left: 9px; padding: 0 4px;}
+QSplitter::handle {background: #28282a;}
+QSplitter#categoriesSplitter::handle:horizontal, QSplitter#splitter::handle:horizontal {
+  background: #19191b; border: none;
+}
+QTabWidget#tabWidget::pane {border-left: none;}
+QTabWidget#tabWidget::tab-bar {left: 8px;}
+QStatusBar::item {border: none;}
+
+/* MO2 reads these icons from temporary buttons named for each action. */
+QToolButton#actionInstallMod { qproperty-icon: url(./PDA-Expand/actionInstallMod.png) normal off, url(./PDA-Expand/actionInstallMod-active.png) active off; }
+QToolButton#actionNexus { qproperty-icon: url(./PDA-Expand/actionNexus.png) normal off, url(./PDA-Expand/actionNexus-active.png) active off; }
+QToolButton#actionAdd_Profile { qproperty-icon: url(./PDA-Expand/actionAdd_Profile.png) normal off, url(./PDA-Expand/actionAdd_Profile-active.png) active off; }
+QToolButton#action_Refresh { qproperty-icon: url(./PDA-Expand/action_Refresh.png) normal off, url(./PDA-Expand/action_Refresh-active.png) active off; }
+QToolButton#actionModify_Executables { qproperty-icon: url(./PDA-Expand/actionModify_Executables.png) normal off, url(./PDA-Expand/actionModify_Executables-active.png) active off; }
+QToolButton#actionTool { qproperty-icon: url(./PDA-Expand/actionTool.png) normal off, url(./PDA-Expand/actionTool-active.png) active off; }
+QToolButton#actionSettings { qproperty-icon: url(./PDA-Expand/actionSettings.png) normal off, url(./PDA-Expand/actionSettings-active.png) active off; }
+QToolButton#actionEndorseMO { qproperty-icon: url(./PDA-Expand/actionEndorseMO.png) normal off, url(./PDA-Expand/actionEndorseMO-active.png) active off; }
+QToolButton#actionNotifications { qproperty-icon: url(./PDA-Expand/actionNotifications.png) normal off, url(./PDA-Expand/actionNotifications-active.png) active off; }
+QToolButton#actionUpdate { qproperty-icon: url(./PDA-Expand/actionUpdate.png) normal off, url(./PDA-Expand/actionUpdate-active.png) active off; }
+QToolButton#actionHelp { qproperty-icon: url(./PDA-Expand/actionHelp.png) normal off, url(./PDA-Expand/actionHelp-active.png) active off; }
+QPushButton#listOptionsBtn { qproperty-icon: url(./PDA-Expand/listOptionsBtn.png) normal off, url(./PDA-Expand/listOptionsBtn-active.png) active off; }
+QPushButton#openFolderMenu { qproperty-icon: url(./PDA-Expand/openFolderMenu.png) normal off, url(./PDA-Expand/openFolderMenu-active.png) active off; }
+QPushButton#restoreModsButton { qproperty-icon: url(./PDA-Expand/restoreModsButton.png) normal off, url(./PDA-Expand/restoreModsButton-active.png) active off; }
+QPushButton#saveModsButton { qproperty-icon: url(./PDA-Expand/saveModsButton.png) normal off, url(./PDA-Expand/saveModsButton-active.png) active off; }
+
+/* Keep menu arrows clear of the toolbar corner marks. */
+QToolBar#toolBar QToolButton[popupMode="1"] {padding-right: 10px;}
+QToolBar#toolBar QToolButton::menu-button {width: 9px; border: none;}
+QToolBar#toolBar QToolButton::menu-arrow, QToolBar#toolBar QToolButton::menu-indicator {
+  image: url(./PDA-Expand/down.png); width: 8px; height: 8px;
+  subcontrol-origin: border; subcontrol-position: right bottom;
+}
+QToolBar#toolBar QToolButton::menu-indicator {right: 0px; bottom: 2px;}
+/* Keep native 18px metrics and the original label rect. */
+QTreeView#modList::indicator {position: relative; left: -3px;}
+QTreeView#modList::item:unchecked:!selected {color: #b1b1b4;}
+QTabBar::tab {margin-right: 2px;}
+QComboBox#executablesListBox {qproperty-iconSize: 21px 21px; padding: 4px 24px 4px 7px;}
+QPushButton#startButton, QPushButton#linkButton {
+  min-height: 20px; max-height: 20px; padding: 3px 12px;
+  qproperty-iconSize: 17px 17px;
+}
+QPushButton#startButton {border-color: #77704d; color: #e3dbaf;}
+QPushButton#startButton:hover {border-color: #e5d475;}
+QPushButton#startButton:disabled {color: #939395; border-color: #464648;}
+QPushButton#dataTabRefresh {padding: 3px 7px;}
+QPushButton#displayCategoriesBtn {min-width: 30px; padding: 4px; font-size: 1px; qproperty-iconSize: 26px 16px;}
+QCheckBox#dataTabShowOnlyConflicts, QCheckBox#dataTabShowFromArchives {spacing: 5px;}
+QTreeView#dataTree::item {padding: 3px 0;}
+QScrollBar::handle:hover {border-color: #89898b;}
+QPushButton#startButton { qproperty-icon: url(./PDA-Expand/startButton.png) normal off, url(./PDA-Expand/startButton-active.png) active off; }
+QPushButton#linkButton { qproperty-icon: url(./PDA-Expand/linkButton.png) normal off, url(./PDA-Expand/linkButton-active.png) active off; }
+QPushButton#dataTabRefresh { qproperty-icon: url(./PDA-Expand/dataTabRefresh.png) normal off, url(./PDA-Expand/dataTabRefresh-active.png) active off; }
+/* MO2 sets its own arrow as button text. Keep it for accessibility. */
+QPushButton#displayCategoriesBtn, QPushButton#displayCategoriesBtn:hover, QPushButton#displayCategoriesBtn:disabled {
+  color: transparent;
+  qproperty-icon: url(./PDA-Expand/filter-open.png) normal off,
+                  url(./PDA-Expand/filter-close.png) normal on,
+                  url(./PDA-Expand/filter-open-active.png) active off,
+                  url(./PDA-Expand/filter-close-active.png) active on;
+}
+
+/* Secondary windows */
+QGroupBox::title {background: #19191b; padding: 0 6px; color: #dadad9;}
+QDialog QListView {outline: 0;}
+QDialog QListView::item:selected {border-left: 2px solid #d3c265; color: white; background: #494c50;}
+QDialog QDialogButtonBox QPushButton {min-width: 48px;}
+QMenu::item:selected {background: #44474a;}
+QMenu::right-arrow {image: url(./PDA-Expand/right.png); width: 10px; height: 10px;}
+QMenu QPushButton {background: #232325; border: 1px solid #3b3b3e; padding: 4px 14px;}
+QMenu QPushButton:hover {background: #414144;}
+QWidget#tabNexus QPushButton#refresh {qproperty-icon: url(./PDA-Expand/dataTabRefresh.png);}
+QWidget#tabNexus QPushButton#visitNexus {qproperty-icon: url(./PDA-Expand/actionNexus.png);}
+QWidget#tabNexus QPushButton#endorse {qproperty-icon: url(./PDA-Expand/actionEndorseMO.png);}
+QDialog#EditExecutablesDialog QToolButton#add {qproperty-icon: url(./PDA-Expand/exec-add.png);}
+QDialog#EditExecutablesDialog QToolButton#remove {qproperty-icon: url(./PDA-Expand/exec-remove.png);}
+QDialog#EditExecutablesDialog QToolButton#up {qproperty-icon: url(./PDA-Expand/exec-up.png);}
+QDialog#EditExecutablesDialog QToolButton#down {qproperty-icon: url(./PDA-Expand/exec-down.png);}
+QDialog#EditExecutablesDialog QToolButton#reset {qproperty-icon: url(./PDA-Expand/exec-reset.png);}
+
+/* Compact profile strip. Keep the mod list and toolbar metrics independent. */
+QComboBox#profileBox {
+  min-height: 18px; max-height: 18px; padding: 2px 24px 2px 8px;
+}
+QPushButton#listOptionsBtn, QPushButton#openFolderMenu,
+QPushButton#restoreModsButton, QPushButton#saveModsButton {
+  min-height: 18px; max-height: 18px; padding: 2px 8px;
+  qproperty-iconSize: 16px 16px;
+}
+QLCDNumber#activeModsCounter {
+  min-height: 22px; max-height: 22px; border: none; padding: 0;
+  background: #151516; color: #ebd884;
+}
+QTabWidget#tabWidget::pane {border: none;}
+QTabWidget#tabWidget::tab-bar {left: 8px;}
+QTabWidget#tabWidget QTabBar::tab {
+  min-height: 27px; border-width: 0 14px; padding: 0 5px; margin-right: 1px;
+  border-image: url(./PDA-Expand/panel-idle.png) 0 14 0 14 stretch stretch;
+  color: #bcbcc0;
+}
+QTabWidget#tabWidget QTabBar::tab:hover {
+  border-image: url(./PDA-Expand/panel-hot.png) 0 14 0 14 stretch stretch; color: white;
+}
+QTabWidget#tabWidget QTabBar::tab:selected {
+  border-image: url(./PDA-Expand/panel-active.png) 0 14 0 14 stretch stretch; color: #f0e5b2;
+}
+QPushButton#dataTabRefresh {
+  background: transparent; border: 1px solid transparent;
+  color: #c4c4c6; padding: 3px 5px;
+}
+QPushButton#dataTabRefresh:hover, QPushButton#dataTabRefresh:focus {
+  background: #29292b; border-color: #555456; color: #f0e5b2;
+}
+QPushButton#dataTabRefresh:pressed {background: #131315;}
+QPushButton#dataTabRefresh:disabled {color: #79797e;}
+QTreeView#dataTree {border-image: none; border: 1px solid #38383a;}
+QTreeView#dataTree QHeaderView {border: none; border-image: none;}
+QTreeView#dataTree QHeaderView::section {
+  background: #252527; color: #d1d1cf; border-color: #37373a; padding: 5px 7px;
+}
+
+QGroupBox#categoriesGroup {border-right: none;}
+QPushButton#filtersClear, QPushButton#filtersEdit {
+  min-height: 18px; max-height: 18px; padding: 3px 9px; margin: 0;
+}
+QLineEdit#dataTabFilter:focus, QLineEdit#modFilterEdit:focus,
+QLineEdit#espFilterEdit:focus, QLineEdit#downloadFilterEdit:focus {border-color: #b7a75e;}
+QTreeView#modList {border-image: none; border: 1px solid #39393c; padding: 0;}
+QTreeView#modList QHeaderView {border-image: none; border: none; padding: 0;}
+
+QTreeView#modList QLineEdit, QTreeView#modList QLineEdit:focus {
+  padding: 0 2px; margin: 0; border: none; background: #151517;
+  selection-background-color: #534d31; selection-color: #fff4c3;
+}
+QPushButton#clearFiltersButton {
+  qproperty-icon: url(./PDA-Expand/exec-reset.png); border-color: #827749;
+}
+
+/* Downloads and Filters */
+QPushButton#btnRefreshDownloads { qproperty-icon: url(./PDA-Expand/dataTabRefresh.png) normal off, url(./PDA-Expand/dataTabRefresh-active.png) active off; }
+QPushButton#btnRefreshDownloads {
+  background: transparent; border: 1px solid transparent;
+  color: #c4c4c6; padding: 3px 5px;
+}
+QPushButton#btnRefreshDownloads:hover, QPushButton#btnRefreshDownloads:focus {
+  background: #29292b; border-color: #555456; color: #f0e5b2;
+}
+QPushButton#btnRefreshDownloads:pressed {background: #131315;}
+QTreeView#downloadView {border-image: none; border: 1px solid #39393c; padding: 0;}
+QTreeView#downloadView QHeaderView {border-image: none; border: none; padding: 0;}
+QTreeView#downloadView::item {padding: 4px 2px;}
+QRadioButton#filtersAnd, QRadioButton#filtersOr {spacing: 5px;}
+QRadioButton#filtersAnd::indicator, QRadioButton#filtersOr::indicator {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off.png);}
+QRadioButton#filtersAnd::indicator:checked, QRadioButton#filtersOr::indicator:checked {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on.png);}
+QRadioButton#filtersAnd::indicator:unchecked:hover, QRadioButton#filtersOr::indicator:unchecked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-off-hot.png);}
+QRadioButton#filtersAnd::indicator:checked:hover, QRadioButton#filtersOr::indicator:checked:hover {width: 18px; height: 18px; image: url(./PDA-Expand/selector-on-hot.png);}
+QRadioButton#filtersAnd::indicator:checked:disabled, QRadioButton#filtersOr::indicator:checked:disabled {width: 18px; height: 18px; image: url(./PDA-Expand/selector-dim.png);}
