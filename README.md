@@ -1,4 +1,4 @@
-# PDA by Expand 1.0.3
+# MO2 PDA theme by Expand 1.0.4
 
 [Download the latest release](https://github.com/expand0501/mo2-pda/releases/latest) · [Русский](#русский) · [Report a bug](https://github.com/expand0501/mo2-pda/issues)
 
@@ -12,7 +12,7 @@ The stylesheet works on its own. **PDA Column Icons** adds custom icons, a singl
 
 ## Installation
 
-1. Download the latest theme ZIP from Releases and extract it to a temporary folder. Close MO2.
+1. Download the latest `MO2_PDA_theme_by_Expand` ZIP from Releases and extract it to a temporary folder. Close MO2.
 2. Merge the extracted `stylesheets` folder into the folder containing `ModOrganizer.exe`. Both QSS files and `PDA-Expand` belong directly inside MO2's `stylesheets` folder.
 3. For either optional plugin, copy its individual `.py` file into MO2's `plugins` folder. Enable MO2's Python plugin loader.
 4. Start MO2 and choose **PDA by Expand** or **PDA by Expand - Zone** under **Settings → Theme**. Drag the gap between panes to resize them.
@@ -25,7 +25,7 @@ To uninstall, switch themes, close MO2 and remove only the files from this packa
 
 Графитовая тема для Mod Organizer 2.5.2 в стиле КПК из S.T.A.L.K.E.R. Anomaly. Жёлтые индикаторы показывают включённые моды. На панели **PDA by Expand** изображены глобус и шестерёнка, а на панели **PDA by Expand - Zone** — спутниковая антенна и противогаз.
 
-1. Скачайте последнюю версию ZIP-архива темы, распакуйте его во временную папку и закройте MO2.
+1. Скачайте последнюю версию архива `MO2_PDA_theme_by_Expand`, распакуйте его во временную папку и закройте MO2.
 2. Скопируйте папку `stylesheets` в каталог с `ModOrganizer.exe`, объединив её с существующей папкой.
 3. По желанию скопируйте один или оба файла из `plugins` в одноимённую папку MO2. Для них нужен встроенный загрузчик Python.
 4. Запустите MO2 и выберите **PDA by Expand** или **PDA by Expand - Zone** в настройках темы.
@@ -65,7 +65,7 @@ Update both QSS files and the shared assets and the Python plugin together. The 
 
 The [layout preview](docs/previews/layout.png) uses sample folders and a simulated notification badge. The log preview uses simulated input icons. Both use actual Qt controls. See [Mod list and Active counter](docs/previews/mod-cells.png) and [secondary control samples](docs/previews/dialogs.png). The previews use synthetic records, simulated native icons and real Qt widgets. The dialog sheet combines controls from several windows.
 
-The optional plugin restyles the Active count without altering its value. It draws two thin lines across visible separator rows, uses coral for update dates and lightens centered dark-red important entries such as Overwrite. The plugin recognizes the calendar and update star in ordinary Version cells. Other artwork and grouped warning summaries retain MO2's rendering. Some marker backgrounds in those two icon cases may differ. Test a collapsed separator, version warnings, editing a name, toggling a mod, switching themes and the Active count in MO2. The native title bar stays in place. Microsoft documents the [dark window frame attribute](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute) from Windows 11 build 22000.
+The optional plugin restyles the Active count without altering its value. It draws two thin lines across visible separator rows, uses coral for update dates and lightens centered dark-red important entries such as Overwrite. The plugin recognizes the calendar and update star in ordinary Version cells. On collapsed separators it also replaces the update star and the downgrade warning. Other artwork retains MO2's rendering. Some marker backgrounds in those two icon cases may differ. Test a collapsed separator, version warnings, editing a name, toggling a mod, switching themes and the Active count in MO2. The native title bar stays in place. Microsoft documents the [dark window frame attribute](https://learn.microsoft.com/en-us/windows/win32/api/dwmapi/ne-dwmapi-dwmwindowattribute) from Windows 11 build 22000.
 
 ## Data icons
 

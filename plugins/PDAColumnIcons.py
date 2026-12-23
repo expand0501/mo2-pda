@@ -1,11 +1,11 @@
-"""PDA by Expand 1.0.0. Optional MO2 2.5.2 icon cache provider."""
+"""PDA by Expand 1.0.4. Optional MO2 2.5.2 icon cache provider."""
 from pathlib import Path
 import traceback
 import re
 
 import mobase
-from PyQt6.QtCore import Qt, QPoint, QTimer, QUrl, QObject, QEvent
-from PyQt6.QtGui import QIcon, QPixmap, QPixmapCache, QPainter, QColor, QPalette, QFont
+from PyQt6.QtCore import Qt, QPoint, QRect, QTimer, QUrl, QObject, QEvent
+from PyQt6.QtGui import QIcon, QImage, QPixmap, QPixmapCache, QPainter, QColor, QPalette, QFont
 from PyQt6.QtWidgets import QToolTip, QWidget, QLCDNumber, QStyle, QStyleOptionViewItem, QFileIconProvider, QApplication, QTreeView, QAbstractItemView, QStyledItemDelegate, QLabel, QCheckBox, QSizePolicy, QPushButton
 
 # IconDelegate::paintIcons uses the resource name followed by a logical size.
@@ -184,6 +184,7 @@ class ModCells(QStyledItemDelegate):
         self.native = previous if previous is not None else view.itemDelegate()
         self.failed = False
         self.images = []
+        self.marks = []
         if column == 7:
             for name in ('version_date', 'update_available'):
                 old = native_icon(':/MO/gui/' + name).pixmap(16,16)
@@ -192,6 +193,12 @@ class ModCells(QStyledItemDelegate):
                     self.update_image = old.toImage()
                 if not old.isNull() and not new.pixmap(16,16).isNull():
                     self.images.append((old.toImage(), new))
+            # MO2 draws these two over a collapsed separator, in this order.
+            for name in ('update_available', 'warning'):
+                old = native_icon(':/MO/gui/' + name).pixmap(16,16)
+                new = QIcon(str(folder / (name+'.png')))
+                if not old.isNull() and not new.pixmap(16,16).isNull():
+                    self.marks.append((old.toImage(), new))
 
     def paint(self, painter, option, index):
         if not self.failed:
@@ -219,7 +226,7 @@ class ModCells(QStyledItemDelegate):
             return False
 
         if index.model().hasChildren(index):
-            return False
+            return self.group_marks(painter, option, index)
         opt = QStyleOptionViewItem(option)
         self.initStyleOption(opt, index)
         replaced = update = False
@@ -236,6 +243,57 @@ class ModCells(QStyledItemDelegate):
         view = self.parent()
         view.style().drawControl(QStyle.ControlElement.CE_ItemViewItem, opt, painter, view)
         return True
+
+    def group_marks(self, painter, option, index):
+        """Swap the update and downgrade icons MO2 paints on a collapsed separator."""
+        view = self.parent()
+        if len(self.marks) != 2 or view.isExpanded(index.siblingAtColumn(0)):
+            return False
+        model = index.model()
+        found = [False, False]
+        for row in range(model.rowCount(index)):
+            child = model.index(row, index.column(), index)
+            # MO2 sets a bold font only for an available update or downgrade.
+            font = child.data(Qt.ItemDataRole.FontRole)
+            if not isinstance(font, QFont) or not font.bold():
+                continue
+            icon = child.data(Qt.ItemDataRole.DecorationRole)
+            if not isinstance(icon, QIcon):
+                continue
+            image = icon.pixmap(16,16).toImage()
+            for i, (old, _) in enumerate(self.marks):
+                found[i] = found[i] or old == image
+            if all(found):
+                break
+        if not any(found):
+            return False
+        # MO2 can be set to hide these icons. Equal pictures mean it drew none.
+        base = view.itemDelegate()
+        if self.snapshot(self.native, option, index) == self.snapshot(base, option, index):
+            return False
+        base.paint(painter, option, index)
+        style = view.style()
+        margin = style.pixelMetric(QStyle.PixelMetric.PM_FocusFrameHMargin, None, view) + 1
+        size = style.pixelMetric(QStyle.PixelMetric.PM_SmallIconSize, None, view)
+        left = option.rect.x()
+        for present, (_, icon) in zip(found, self.marks):
+            if present:
+                icon.paint(painter, QRect(left, option.rect.y(), size + 2*margin, option.rect.height()))
+                left += size + margin
+        return True
+
+    @staticmethod
+    def snapshot(delegate, option, index):
+        image = QImage(option.rect.size(), QImage.Format.Format_ARGB32_Premultiplied)
+        image.fill(0)
+        opt = QStyleOptionViewItem(option)
+        opt.rect = QRect(QPoint(0,0), option.rect.size())
+        painter = QPainter(image)
+        try:
+            delegate.paint(painter, opt, index)
+        finally:
+            painter.end()
+        return image
 
 
 class GroupRules(QWidget):
@@ -548,7 +606,7 @@ class PDAColumnIcons(mobase.IPlugin):
         return 'PDA by Expand icons for Conflicts, Flags and Anomaly Content.'
 
     def version(self):
-        return mobase.VersionInfo(1, 0, 0, mobase.ReleaseType.FINAL)
+        return mobase.VersionInfo(1, 0, 4, mobase.ReleaseType.FINAL)
 
     def settings(self):
         return []

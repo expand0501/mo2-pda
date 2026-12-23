@@ -110,7 +110,7 @@ def resource_icon(path):
 with patch.object(plugin,'native_icon',resource_icon), patch.object(QApplication,'applicationDirPath',return_value=str(root)):
     obj=plugin.createPlugin()
     assert obj.init(host) and obj.timer.isActive()
-    assert obj.version()==(1,0,0,'final')
+    assert obj.version()==(1,0,4,'final')
     assert not obj.panel_failed and len(obj.panels.delegates)==3
     assert '#827749' in clear.styleSheet()
     assert len(obj.panels.cells)==2

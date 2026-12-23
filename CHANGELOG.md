@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+The download is now named MO2_PDA_theme_by_Expand. The theme names in MO2's settings and the file names are unchanged, so the selected theme is kept.
+
+PDA Column Icons now shows the theme's update star, and its downgrade warning, on collapsed separators. MO2's orange icon appeared there before. The stylesheets, PNG assets and Document Conflict Filter are unchanged.
+
 ## 1.0.3
 
 PDA by Expand uses the globe and gear. PDA by Expand - Zone uses the satellite dish and gas mask. Expand tested this version in MO2.
