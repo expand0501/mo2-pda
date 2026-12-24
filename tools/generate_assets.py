@@ -10,10 +10,10 @@ def save(im, name, scale=1):
         im = im.resize(tuple(v//scale for v in im.size), Image.Resampling.LANCZOS)
     im.save(assets / (name+'.png'))
 
-for state, strength in [('off',0),('hover',.54),('on',1),('dim',.32),('partial',0)]:
+for state, strength in [('off',0),('hover',0),('on',1),('on-hot',1),('dim',.32),('partial',0)]:
     im = Image.new('RGBA',(72,72))
     d = ImageDraw.Draw(im)
-    for i,c in [(1,'#4b4b49'),(5,'#0c0c0e'),(10,'#242423')]:
+    for i,c in [(1,{'hover':'#77777a','on-hot':'#d8c95a'}.get(state,'#4b4b49')),(5,'#0c0c0e'),(10,'#242423')]:
         d.rounded_rectangle((i,i,71-i,71-i),6,fill=c)
     for x in range(4,68):
         for y in range(4,68):
@@ -22,9 +22,12 @@ for state, strength in [('off',0),('hover',.54),('on',1),('dim',.32),('partial',
             if r < 5.35:
                 t=max(0,1-(u*u+(v-1)**2)/55)
                 rgb=(37+27*t+strength*(138+50*t),36+25*t+strength*(131+55*t),30+8*t+strength*(10+31*t))
+                # Grey under the cursor: yellow is kept for enabled items.
+                if state=='hover': rgb=(88+40*t,88+40*t,90+41*t)
+                if state=='on-hot': rgb=[a+(b-a)*.65 for a,b in zip(rgb,(255,253,190))]
             else:
-                glow=max(0,8.5-r)**2*6*strength
-                rgb=[a+b*glow for a,b in zip(im.getpixel((x,y)),(1,.93,.1))]
+                glow=max(0,8.5-r)**2*(11 if state=='on-hot' else 6)*strength
+                rgb=[min(255,a+b*glow) for a,b in zip(im.getpixel((x,y)),(1,.93,.1))]
             im.putpixel((x,y),tuple(map(int,rgb)))
     if state=='partial': d.rectangle((16,30,55,41),'#f2dc65')
     save(im,'led-'+state,4)

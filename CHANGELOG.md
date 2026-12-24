@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.6
+
+Checkboxes under the cursor are now easy to tell apart. A disabled item shows a grey lamp instead of a half-lit yellow one, and an enabled item shows a brighter lamp with a lit frame. This applies to mods, plugins, menus and dialogs in both theme variants. Both Python plugins are unchanged.
+
 ## 1.0.5
 
 Document Conflict Filter no longer triggers MO2's "onModStateChanged is deprecated" warning at startup. Filtering is unchanged. The stylesheets, PNG assets and PDA Column Icons are unchanged.

@@ -1,4 +1,4 @@
-# MO2 PDA theme by Expand 1.0.5
+# MO2 PDA theme by Expand 1.0.6
 
 [Download the latest release](https://github.com/expand0501/mo2-pda/releases/latest) · [Русский](#русский) · [Report a bug](https://github.com/expand0501/mo2-pda/issues)
 

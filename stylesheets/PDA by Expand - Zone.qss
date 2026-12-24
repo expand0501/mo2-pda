@@ -1,4 +1,4 @@
-/* PDA by Expand 1.0.5 */
+/* PDA by Expand 1.0.6 */
 QWidget {
   background-color: #19191b; color: #d5d5d4;
   selection-background-color: #494c50; selection-color: white;
@@ -60,6 +60,8 @@ QCheckBox::indicator:unchecked:hover, QAbstractItemView::indicator:unchecked:hov
 QMenu::indicator:unchecked:selected, QGroupBox::indicator:unchecked:hover {image: url(./PDA-Expand/led-hover.png);}
 QCheckBox::indicator:checked, QAbstractItemView::indicator:checked, QMenu::indicator:checked,
 QGroupBox::indicator:checked {image: url(./PDA-Expand/led-on.png);}
+QCheckBox::indicator:checked:hover, QAbstractItemView::indicator:checked:hover,
+QMenu::indicator:checked:selected, QGroupBox::indicator:checked:hover {image: url(./PDA-Expand/led-on-hot.png);}
 QCheckBox::indicator:indeterminate, QAbstractItemView::indicator:indeterminate {image: url(./PDA-Expand/led-partial.png);}
 QCheckBox::indicator:checked:disabled, QAbstractItemView::indicator:checked:disabled,
 QMenu::indicator:checked:disabled {image: url(./PDA-Expand/led-dim.png);}
