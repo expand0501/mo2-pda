@@ -1,4 +1,4 @@
-/* PDA by Expand 1.0.4 */
+/* PDA by Expand 1.0.5 */
 QWidget {
   background-color: #19191b; color: #d5d5d4;
   selection-background-color: #494c50; selection-color: white;

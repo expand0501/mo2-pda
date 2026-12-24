@@ -1,4 +1,4 @@
-# MO2 PDA theme by Expand 1.0.4
+# MO2 PDA theme by Expand 1.0.5
 
 [Download the latest release](https://github.com/expand0501/mo2-pda/releases/latest) · [Русский](#русский) · [Report a bug](https://github.com/expand0501/mo2-pda/issues)
 
@@ -75,7 +75,7 @@ The plugin classifies visible Data entries using their displayed extension and d
 
 To check this release in MO2, expand bin and compare an executable, DLL and configuration file. Check an empty folder, toggle Filter and inspect the first character of both enabled and disabled mod names.
 
-## Document Conflict Filter 1.0.0
+## Document Conflict Filter 1.0.5
 
 This optional plugin works independently of either theme. With MO2 closed, copy only `plugins/DocumentConflictFilter.py` to MO2's plugins folder. It needs the Python plugin loader. Restart MO2 and open a mod's Information → Conflicts. Check both General lists of conflicting files and the Advanced list. Leave the plugin out if you want unfiltered results.
 

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.5
+
+Document Conflict Filter no longer triggers MO2's "onModStateChanged is deprecated" warning at startup. Filtering is unchanged. The stylesheets, PNG assets and PDA Column Icons are unchanged.
+
 ## 1.0.4
 
 The download is now named MO2_PDA_theme_by_Expand. The theme names in MO2's settings and the file names are unchanged, so the selected theme is kept.

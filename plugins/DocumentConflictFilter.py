@@ -1,4 +1,4 @@
-"""Document Conflict Filter 1.0.0 for MO2 2.5.2. Independent of the theme."""
+"""Document Conflict Filter 1.0.5 for MO2 2.5.2. Independent of the theme."""
 import re
 import traceback
 from time import monotonic
@@ -520,12 +520,17 @@ class AutomaticConflicts(QObject):
             names.native = self.rows
         view.selectionModel().selectionChanged.connect(self.selection)
         view.model().modelReset.connect(self.schedule)
-        for event in ('onModInstalled', 'onModRemoved', 'onModMoved', 'onModStateChanged'):
+        for event in ('onModInstalled', 'onModRemoved', 'onModMoved'):
             getattr(self.mods, event)(self.schedule)
+        self.mods.onModStateChanged(self.states_changed)
         self.host.onProfileChanged(self.schedule)
         self.host.onPluginDisabled(plugin.name(), self.schedule)
         self.host.onPluginEnabled(plugin.name(), self.schedule)
         self.watch_refresh()
+        self.schedule()
+
+    def states_changed(self, states):
+        # MO2 picks the overload by argument count: *args selects the deprecated one.
         self.schedule()
 
     def watch_refresh(self):
@@ -616,7 +621,7 @@ class DocumentConflictFilter(mobase.IPlugin):
         return 'Skip README and license documents in conflict lists, mod lightning icons and row highlights.'
 
     def version(self):
-        return mobase.VersionInfo(1, 0, 0, mobase.ReleaseType.FINAL)
+        return mobase.VersionInfo(1, 0, 5, mobase.ReleaseType.FINAL)
 
     def settings(self):
         return []

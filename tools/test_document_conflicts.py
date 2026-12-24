@@ -1,6 +1,7 @@
 """Offscreen real Qt conflict views, with a minimal simulated MO2 host."""
 from pathlib import Path
 from types import SimpleNamespace
+import inspect
 import os
 import sys
 os.environ['QT_QPA_PLATFORM'] = 'offscreen'
@@ -28,7 +29,7 @@ host=SimpleNamespace(isPluginEnabled=lambda name:enabled,
                      onUserInterfaceInitialized=lambda cb:cb(window))
 obj=plugin.createPlugin()
 assert obj.init(host)
-assert obj.version()==(1,0,0,'final')
+assert obj.version()==(1,0,5,'final')
 for name,col in [('overwriteTree',0),('overwrittenTree',0),('conflictsAdvancedList',1),('dataTree',0)]:
     view=QTreeView()
     view.setObjectName(name)
@@ -138,6 +139,9 @@ app.processEvents()
 addon=plugin.createPlugin()
 assert addon.init(profile)
 auto=addon.automatic
+# MO2 selects the current onModStateChanged overload only for a one-argument callback.
+params=list(inspect.signature(profile.hooks['onModStateChanged']).parameters.values())
+assert [p.kind for p in params]==[inspect.Parameter.POSITIONAL_OR_KEYWORD],params
 def settle():
     for _ in range(30):
         if not auto.timer.isActive(): break
