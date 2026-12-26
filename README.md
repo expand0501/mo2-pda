@@ -1,4 +1,4 @@
-# MO2 PDA theme by Expand 1.0.6
+# MO2 PDA theme by Expand 1.0.7
 
 [Download the latest release](https://github.com/expand0501/mo2-pda/releases/latest) · [Русский](#русский) · [Report a bug](https://github.com/expand0501/mo2-pda/issues)
 
@@ -6,7 +6,7 @@ A graphite theme for Mod Organizer 2.5.2 inspired by the PDA in S.T.A.L.K.E.R. A
 
 ![PDA by Expand above and PDA by Expand - Zone below](docs/previews/toolbars.png)
 
-The stylesheet works on its own. **PDA Column Icons** adds custom icons, a single yellow selection stripe and download status colors. **Document Conflict Filter** works independently and removes README and license collisions from supported conflict displays. Both plugins are optional.
+The stylesheet works on its own. **PDA Column Icons** adds custom icons, a single yellow selection stripe and download status colors. **Document Conflict Filter** works independently and removes documentation and repository file collisions from supported conflict displays. Both plugins are optional.
 
 [Main view](docs/previews/main.png) · [Downloads](docs/previews/downloads.png) · [Mod list](docs/previews/mod-cells.png) · [Content tooltip](docs/previews/content-tooltip.png)
 
@@ -30,7 +30,7 @@ To uninstall, switch themes, close MO2 and remove only the files from this packa
 3. По желанию скопируйте один или оба файла из `plugins` в одноимённую папку MO2. Для них нужен встроенный загрузчик Python.
 4. Запустите MO2 и выберите **PDA by Expand** или **PDA by Expand - Zone** в настройках темы.
 
-**PDA Column Icons** меняет значки, выделение строк и оформление загрузок. **Document Conflict Filter** исключает README и файлы лицензий из поддерживаемых представлений конфликтов. Он не меняет файлы и приоритеты. Счётчики MO2 за пределами вкладки конфликтов, инвертированные фильтры, некоторые сочетания «Или» и конфликты в архивах могут сохранять исходные результаты.
+**PDA Column Icons** меняет значки, выделение строк и оформление загрузок. **Document Conflict Filter** исключает README, лицензии, прочую документацию и служебные файлы репозитория из поддерживаемых представлений конфликтов. Он не меняет файлы и приоритеты. Счётчики MO2 за пределами вкладки конфликтов, инвертированные фильтры, некоторые сочетания «Или» и конфликты в архивах могут сохранять исходные результаты.
 
 Для удаления смените тему, закройте MO2 и удалите только файлы из архива.
 
@@ -75,11 +75,13 @@ The plugin classifies visible Data entries using their displayed extension and d
 
 To check this release in MO2, expand bin and compare an executable, DLL and configuration file. Check an empty folder, toggle Filter and inspect the first character of both enabled and disabled mod names.
 
-## Document Conflict Filter 1.0.5
+## Document Conflict Filter 1.0.7
 
 This optional plugin works independently of either theme. With MO2 closed, copy only `plugins/DocumentConflictFilter.py` to MO2's plugins folder. It needs the Python plugin loader. Restart MO2 and open a mod's Information → Conflicts. Check both General lists of conflicting files and the Advanced list. Leave the plugin out if you want unfiltered results.
 
 The filter matches the final filename at any depth, ignoring case. It handles README, Read Me, LICENSE and LICENCE, including names such as readme_ru, ReadMe_English.md and LICENSE-MIT.txt. Every filename starting with `readme_` matches, regardless of extension. Other patterns accept extensionless files and common document formats only. Folder names alone never trigger the filter.
+
+The same name rules cover CHANGELOG, CHANGES, HISTORY, MANIFESTO, ARCHITECTURE, CONTRIBUTING, AUTHORS, CREDITS, NOTES and TODO. Every `.md` and `.markdown` file is also skipped, as are `.git*` files (such as .gitignore and .gitkeep), `.editorconfig` and `.keep`.
 
 The plugin automatically reads MO2's virtual file providers on startup, after F5, on profile switches and after installation, removal, priority or enabled-state changes. It waits for change bursts to settle, then processes directories in batches on the Qt event loop. One very large directory can still take longer than the batch target. Native markers may appear briefly during recalculation. There is no manual scan or idle polling.
 

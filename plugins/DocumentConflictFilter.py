@@ -1,4 +1,4 @@
-"""Document Conflict Filter 1.0.5 for MO2 2.5.2. Independent of the theme."""
+"""Document Conflict Filter 1.0.7 for MO2 2.5.2. Independent of the theme."""
 import re
 import traceback
 from time import monotonic
@@ -8,7 +8,8 @@ from PyQt6.QtGui import QIcon, QPixmapCache, QPainter, QRegion, QColor
 from PyQt6.QtCore import Qt, QRect, QAbstractProxyModel, QEvent, QModelIndex, QObject, QPersistentModelIndex, QTimer
 from PyQt6.QtWidgets import QComboBox, QWidget, QStyle, QStyleOptionSlider, QToolTip, QLCDNumber, QRadioButton, QTreeWidget, QApplication, QTreeView, QStyledItemDelegate, QStyleOptionViewItem
 
-_DOCUMENT = re.compile(r'^(?:read[ _-]?me|licen[cs]e)(?:[ _().\-\[][^/\\]*)?$', re.I)
+_DOCUMENT = re.compile(r'^(?:read[ _-]?me|licen[cs]e|change[ _-]?log|changes|history|manifesto|'
+                       r'architecture|contributing|authors|credits|notes|todo)(?:[ _().\-\[][^/\\]*)?$', re.I)
 _FORMATS = frozenset("txt md markdown mdown rst rtf pdf doc docx odt html htm adoc asciidoc textile".split())
 _VIEWS = {'overwriteTree': 0, 'overwrittenTree': 0, 'conflictsAdvancedList': 1}
 
@@ -16,7 +17,9 @@ _VIEWS = {'overwriteTree': 0, 'overwrittenTree': 0, 'conflictsAdvancedList': 1}
 def is_document(path):
     """Match a document basename only. Never discard e.g. license.script."""
     name = str(path).replace('\\', '/').rsplit('/', 1)[-1].casefold()
-    if name.startswith('readme_'):
+    # Repository housekeeping files and Markdown are never read by the game.
+    if (name.startswith(('readme_', '.git')) or name in ('.editorconfig', '.keep')
+            or name.endswith(('.md', '.markdown'))):
         return True
     if '.' in name:
         name, suffix = name.rsplit('.', 1)
@@ -618,10 +621,10 @@ class DocumentConflictFilter(mobase.IPlugin):
         return 'Expand'
 
     def description(self):
-        return 'Skip README and license documents in conflict lists, mod lightning icons and row highlights.'
+        return 'Skip documentation and repository files in conflict lists, mod lightning icons and row highlights.'
 
     def version(self):
-        return mobase.VersionInfo(1, 0, 5, mobase.ReleaseType.FINAL)
+        return mobase.VersionInfo(1, 0, 7, mobase.ReleaseType.FINAL)
 
     def settings(self):
         return []

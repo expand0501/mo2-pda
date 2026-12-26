@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.7
+
+Document Conflict Filter now also skips changelogs, manifesto, architecture, credits, notes and similar files, every Markdown file, and repository files such as .gitignore, .gitattributes and .gitkeep. The stylesheets (apart from the version header), PNG assets and PDA Column Icons are unchanged.
+
 ## 1.0.6
 
 Checkboxes under the cursor are now easy to tell apart. A disabled item shows a grey lamp instead of a half-lit yellow one, and an enabled item shows a brighter lamp with a lit frame. This applies to mods, plugins, menus and dialogs in both theme variants. Both Python plugins are unchanged.

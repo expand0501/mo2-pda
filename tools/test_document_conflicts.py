@@ -16,10 +16,12 @@ import DocumentConflictFilter as plugin
 docs = ['readme', 'README.md', 'ReadMe_RU.txt', 'readme_en', 'readme_whatever',
         'readme_russian', 'readme_ru.xml', 'Docs/README_any.v2.xyz', 'readme_',
         'read me.txt', 'README-ru.rst', 'ReadMe (rus).pdf', r'optional\LICENSE',
-        'Docs/LICENCE_en.TXT', 'License-MIT.md', 'LICENSE.txt', 'readme.ru.md']
+        'Docs/LICENCE_en.TXT', 'License-MIT.md', 'LICENSE.txt', 'readme.ru.md',
+        'gamedata/configs/.gitkeep', 'doc/manifesto.md', 'doc/changelog', 'doc/architecture.md',
+        '.gitignore', '.gitattributes', '.editorconfig', 'CHANGELOG.txt', 'Credits', 'docs/anything.md']
 real = ['license.script', 'readme.dds', 'license_key.ltx',
         'readme_assets/foo.txt','readmeFirst.script','docs/MyReadme.txt',
-        'configs/test.ltx', 'licenses.txt', 'readme.txt.mohidden']
+        'configs/test.ltx', 'licenses.txt', 'changelog.ltx', 'history.script', 'notes.xml', 'architecture.dds', 'doc/x.script', 'readme.txt.mohidden']
 assert all(plugin.is_document(p) for p in docs)
 assert not any(plugin.is_document(p) for p in real)
 app=QApplication([])
@@ -29,7 +31,7 @@ host=SimpleNamespace(isPluginEnabled=lambda name:enabled,
                      onUserInterfaceInitialized=lambda cb:cb(window))
 obj=plugin.createPlugin()
 assert obj.init(host)
-assert obj.version()==(1,0,5,'final')
+assert obj.version()==(1,0,7,'final')
 for name,col in [('overwriteTree',0),('overwrittenTree',0),('conflictsAdvancedList',1),('dataTree',0)]:
     view=QTreeView()
     view.setObjectName(name)
